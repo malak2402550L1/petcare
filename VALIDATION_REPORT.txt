@@ -1,0 +1,8 @@
+VALIDATION REPORT
+=================
+- PHP syntax: every .php file passed `php -l` (PHP 8.3).
+- JavaScript syntax: every file in js/ passed `node --check`.
+- Automated unit tests: 89 passed, 0 failed (`php tests/run.php`). They run real SQL against an in-memory SQLite copy of the schema and cover validation, models, services, router security (401/403/405/419), role guards, the self-referencing menu, reminders and full API flows.
+- Browser test (headless Chromium, local PHP server, SQLite copy of the schema): sign in/out, role redirects, dynamic drop-down menu for owner and admin, pet add/edit, appointment request and admin approval, care record add/edit, messaging both ways, chatbot - all worked with no application JavaScript errors.
+- Not run here: a live MySQL/XAMPP session (no MySQL server was available). Run install.php on XAMPP (see README_SETUP.txt) to create the database.
+- Installer: no sample pets, appointments or medical-record rows are seeded.
